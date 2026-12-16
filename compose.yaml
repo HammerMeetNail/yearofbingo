@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: Containerfile
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     networks:
       default:
         aliases:
@@ -122,7 +122,7 @@ services:
     shm_size: "1gb"
 
   postgres:
-    image: docker.io/library/postgres:16-alpine
+    image: docker.io/library/postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
     environment:
       - POSTGRES_USER=bingo
       - POSTGRES_PASSWORD=bingo_dev_password
@@ -138,7 +138,7 @@ services:
       retries: 5
 
   redis:
-    image: docker.io/library/redis:7-alpine
+    image: docker.io/library/redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     ports:
       - "127.0.0.1:6379:6379"
     volumes:
@@ -150,7 +150,7 @@ services:
       retries: 5
 
   mailpit:
-    image: docker.io/axllent/mailpit:latest
+    image: docker.io/axllent/mailpit:latest@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
     ports:
       - "127.0.0.1:8025:8025"  # Web UI
       - "127.0.0.1:1025:1025"  # SMTP

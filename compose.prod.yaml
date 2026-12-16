@@ -55,7 +55,7 @@ services:
         condition: service_healthy
 
   postgres:
-    image: docker.io/library/postgres:16-alpine
+    image: docker.io/library/postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
     environment:
       - POSTGRES_USER=bingo
       - POSTGRES_PASSWORD=bingo_dev_password
@@ -71,7 +71,7 @@ services:
       retries: 5
 
   redis:
-    image: docker.io/library/redis:7-alpine
+    image: docker.io/library/redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     ports:
       - "127.0.0.1:6379:6379"
     volumes:

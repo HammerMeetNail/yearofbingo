@@ -1,4 +1,4 @@
-FROM docker.io/library/golang:1.25-alpine AS build
+FROM docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59 AS build
 
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -8,7 +8,7 @@ COPY tests/stripe_mock ./tests/stripe_mock
 WORKDIR /src/tests/stripe_mock
 RUN go build -o /stripe-mock .
 
-FROM docker.io/library/alpine:3.22
+FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
 RUN adduser -D stripe
 USER stripe
 COPY --from=build /stripe-mock /usr/local/bin/stripe-mock
