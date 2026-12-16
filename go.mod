@@ -1,6 +1,6 @@
 module github.com/HammerMeetNail/yearofbingo
 
-go 1.25.0
+go 1.26.0
 
 require (
 	github.com/alicebob/miniredis/v2 v2.36.1
@@ -12,7 +12,7 @@ require (
 	github.com/resend/resend-go/v2 v2.28.0
 	golang.org/x/crypto v0.55.0
 	golang.org/x/image v0.45.0
-	golang.org/x/oauth2 v0.35.0
+	golang.org/x/oauth2 v0.38.0
 )
 
 require (
