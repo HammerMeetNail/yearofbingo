@@ -21,7 +21,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOCACHE=/tmp/go-build go build -ldflags="-w -s" -o 
     && rm -rf /tmp/go-build
 
 # Runtime stage
-FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+FROM docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 WORKDIR /app
 
